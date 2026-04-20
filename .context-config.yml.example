@@ -1,0 +1,20 @@
+# project-context-tools configuration example
+# Copy this file to .context-config.yml and fill in your values.
+
+project_name: algo-trading          # human-readable project name
+output_path: briefs/                # where generated briefs are written
+
+mcp_server:
+  host: localhost
+  port: 8765                        # port where codebase-memory-mcp is listening
+
+components:
+  RiskManager:
+    doc_file: docs/RiskManager.md           # required: human-written documentation
+    entry_file: src/risk/manager.py         # required: primary source file for the component
+    extra_facts_dir: docs/facts/risk/       # optional: directory of extra .md/.txt fact files
+
+  OrderExecutor:
+    doc_file: docs/OrderExecutor.md
+    entry_file: src/execution/executor.py
+    # extra_facts_dir omitted — field is optional

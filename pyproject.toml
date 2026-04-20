@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-context-tools"
+version = "0.1.0"
+description = "Pre-generate structured codebase briefs to reduce token usage in Claude Code sessions"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "pyyaml>=6.0",
+    "anthropic>=0.40",
+    "mcp>=1.0",
+]
+
+[project.scripts]
+pct = "project_context_tools.cli:main"
+pct-mcp = "project_context_tools.mcp_server:serve"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
